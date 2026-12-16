@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and server-enforced role metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Verified Google email address" },
+        "displayName": { "type": "string", "description": "Full display name" },
+        "photoUrl": { "type": "string", "description": "Optional profile image URL" },
+        "role": { "type": "string", "enum": ["STUDENT", "PENDING_TEACHER", "TEACHER", "ADMIN"] },
+        "teacherApproved": { "type": "boolean", "description": "True only when approved by an admin" },
+        "branch": { "type": "string", "description": "Academic branch or department" },
+        "semester": { "type": "integer", "description": "Current semester (1-12)" },
+        "division": { "type": "string", "description": "Class division (e.g., A, B)" },
+        "enrollmentNumber": { "type": "string", "description": "College enrollment or employee ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "email", "displayName", "role", "teacherApproved", "branch", "semester", "division", "enrollmentNumber", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Enrolled college student record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "enrollmentNumber": { "type": "string" },
+        "branch": { "type": "string" },
+        "semester": { "type": "integer" },
+        "division": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "assignedTeacherIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "enrollmentNumber", "branch", "semester", "division", "assignedTeacherIds", "createdAt", "updatedAt"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Faculty profile with administrator approval status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string" },
+        "employeeCode": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "department", "employeeCode", "approved", "createdAt", "updatedAt"]
+    },
+    "CollegeClass": {
+      "title": "CollegeClass",
+      "description": "Academic class division assigned to a teacher.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "branch": { "type": "string" },
+        "semester": { "type": "integer" },
+        "division": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "studentIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "branch", "semester", "division", "teacherId", "teacherName", "studentIds", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Course subject taught within a class division.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "semester": { "type": "integer" },
+        "branch": { "type": "string" },
+        "division": { "type": "string" },
+        "classId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "studentIds": { "type": "array" },
+        "totalConductedLectures": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "semester", "branch", "division", "classId", "teacherId", "teacherName", "studentIds", "totalConductedLectures", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Conducted lecture session summarizing class attendance.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "branch": { "type": "string" },
+        "semester": { "type": "integer" },
+        "division": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "lectureDate": { "type": "string" },
+        "topic": { "type": "string" },
+        "mode": { "type": "string", "enum": ["MANUAL", "QR"] },
+        "totalStudents": { "type": "integer" },
+        "presentCount": { "type": "integer" },
+        "absentCount": { "type": "integer" },
+        "studentIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "subjectCode", "subjectName", "branch", "semester", "division", "teacherId", "teacherName", "lectureDate", "topic", "mode", "totalStudents", "presentCount", "absentCount", "studentIds", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Per-student attendance entry for a lecture session.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "classId": { "type": "string" },
+        "branch": { "type": "string" },
+        "semester": { "type": "integer" },
+        "division": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "enrollmentNumber": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "lectureDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT"] },
+        "markedVia": { "type": "string", "enum": ["MANUAL", "QR"] },
+        "qrSessionId": { "type": "string" },
+        "editedByTeacher": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "subjectId", "subjectCode", "subjectName", "classId", "branch", "semester", "division", "studentId", "studentName", "enrollmentNumber", "teacherId", "lectureDate", "status", "markedVia", "editedByTeacher", "createdAt", "updatedAt"]
+    },
+    "QrSession": {
+      "title": "QrSession",
+      "description": "Time-limited classroom QR code session.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "classId": { "type": "string" },
+        "branch": { "type": "string" },
+        "semester": { "type": "integer" },
+        "division": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "studentIds": { "type": "array" },
+        "token": { "type": "string" },
+        "lectureDate": { "type": "string" },
+        "active": { "type": "boolean" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "subjectId", "subjectCode", "subjectName", "classId", "branch", "semester", "division", "teacherId", "studentIds", "token", "lectureDate", "active", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit trail for teacher attendance edits.",
+      "type": "object",
+      "properties": {
+        "recordId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "enrollmentNumber": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "previousStatus": { "type": "string", "enum": ["PRESENT", "ABSENT"] },
+        "newStatus": { "type": "string", "enum": ["PRESENT", "ABSENT"] },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordId", "sessionId", "subjectId", "subjectName", "studentId", "studentName", "enrollmentNumber", "teacherId", "teacherName", "previousStatus", "newStatus", "reason", "createdAt"]
+    },
+    "CollegeConfig": {
+      "title": "CollegeConfig",
+      "description": "College-wide attendance threshold configuration.",
+      "type": "object",
+      "properties": {
+        "attendanceThresholdPercent": { "type": "integer" },
+        "collegeName": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attendanceThresholdPercent", "collegeName", "academicYear", "updatedBy", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User-scoped attendance notification alert.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["ATTENDANCE_MARKED", "ATTENDANCE_UPDATED", "LOW_ATTENDANCE", "REPORT_READY"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Approved college administrator record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User accounts and role authorization metadata."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Enrolled college students."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Faculty accounts requiring admin approval."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/CollegeClass" },
+      "description": "College branch/semester/division classes."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Academic subjects assigned to teachers and classes."
+    },
+    "/attendanceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Conducted lecture attendance sessions."
+    },
+    "/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Individual student attendance records."
+    },
+    "/qrSessions/{qrSessionId}": {
+      "schema": { "$ref": "#/entities/QrSession" },
+      "description": "Time-limited QR classroom check-in sessions."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail for attendance edits."
+    },
+    "/collegeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/CollegeConfig" },
+      "description": "College-wide attendance threshold configuration."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Per-user attendance notifications."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "College administrators authorized to approve teachers."
+    }
+  }
+}

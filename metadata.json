@@ -1,0 +1,6 @@
+{
+  "name": "CampusTrack",
+  "description": "CampusTrack – College Attendance Management System with Student and Teacher workflows, QR attendance, audit logs, and reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

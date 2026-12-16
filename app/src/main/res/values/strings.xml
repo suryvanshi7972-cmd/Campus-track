@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">CampusTrack</string>
+    <string name="app_tagline">College Attendance Management System</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="try_demo_mode">Try Demo Mode (EE Sem 5)</string>
+    <string name="demo_mode_banner">DEMO MODE — Sample Electrical Engineering Sem 5 Data</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_offline">You appear to be offline. Changes will sync when reconnected.</string>
+    <string name="empty_attendance_title">No Attendance Records Yet</string>
+    <string name="empty_attendance_subtitle">Attendance sessions marked by your teachers or via QR check-in will appear here.</string>
+    <string name="low_attendance_warning_title">Low Attendance Alert</string>
+    <string name="qr_scan_title">Scan Lecture QR</string>
+    <string name="qr_generate_title">Live Lecture QR</string>
+    <string name="reports_title">Attendance Reports</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="admin_panel_title">Admin Governance</string>
+</resources>
